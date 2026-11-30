@@ -91,7 +91,7 @@ What each script does:
 | `10_final_evaluation.py` | Final evaluation on held-out test set | F1 with 95% confidence intervals |
 | `11_external_census.py` | Test state-level Census features | Comparison with and without external data |
 | `12_interaction_features.py` | Logistic regression with Discount × Category and Discount × Region features | F1 ≈ 0.706, AUC-ROC ≈ 0.978 (same as baseline) |
-| `13_regional_analysis.py` | Regional loss rates and dollar losses | 'figures/region_profitability.png' |
+| `13_region_analysis.py` | Regional loss rates and dollar losses | `figures/region_profitability.png` |
 
 
 ---
@@ -158,12 +158,12 @@ ML-and-Comskills-project/
 
 ## Technologies
 
-- python 3.11
-- pandas
-- scikit-learn
-- matplotlib
-- shap
-- numpy
+- Python 3.11.9
+- NumPy 1.26.4
+- pandas 2.2.3
+- scikit-learn 1.5.2
+- matplotlib 3.9.2
+- SHAP 0.46.0
 
 ---
 
@@ -171,7 +171,7 @@ ML-and-Comskills-project/
 
 All analysis is version-controlled and documented in commit history. 
 - Random seeds: Fixed at `random_state=42` for all splits and models
-- Environment: `environment.yml` specifies exact package versions
+- Environment: `environment.yml` pins Python and each direct project dependency to exact versions. Transitive dependencies are resolved by pip at environment creation; there is no fully locked, platform-specific environment file.
 - Modular code: Shared preprocessing in `data_loader.py`, separate scripts per analysis step
 - Public repository: Code, figures, and commit history visible at [GitHub](https://github.com/qeguia/ML-and-Comskills-project)
 
